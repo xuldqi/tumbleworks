@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tumbleworks — Physics Sandbox</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand"><span id="logo-mark">T</span> TUMBLEWORKS <span id="brand-sub">physics sandbox</span></div>
+    <nav id="challenges" aria-label="Challenges">
+      <button class="challenge-tab active" data-challenge="free">Free Play</button>
+      <button class="challenge-tab" data-challenge="stars">Topple the Stars</button>
+      <button class="challenge-tab" data-challenge="bridge">Bridge the Gap</button>
+      <button class="challenge-tab" data-challenge="sky">Reach the Sky</button>
+    </nav>
+    <div id="hud">
+      <span class="hud-item"><b id="hud-score">0</b><i>score</i></span>
+      <span class="hud-item"><b id="hud-stars">0 / 3</b><i>stars</i></span>
+      <span class="hud-item"><b id="hud-height">0 m</b><i>height</i></span>
+      <span class="hud-item"><b id="hud-broken">0</b><i>smashed</i></span>
+      <span class="hud-item"><b id="hud-parts">0</b><i>parts</i></span>
+    </div>
+  </header>
+
+  <div id="toolbar" aria-label="Build toolbar">
+    <span class="toolbar-label">BUILD</span>
+    <button class="tool active" data-tool="box" title="Wood box (1)"><span class="swatch sw-wood"></span>Box</button>
+    <button class="tool" data-tool="ball" title="Ball (2)"><span class="swatch sw-ball"></span>Ball</button>
+    <button class="tool" data-tool="plank" title="Wood plank (3)"><span class="swatch sw-plank"></span>Plank</button>
+    <button class="tool" data-tool="wheel" title="Wheel (4)"><span class="swatch sw-wheel"></span>Wheel</button>
+    <button class="tool" data-tool="motor" title="Motor wheel — drive with ← → (5)"><span class="swatch sw-motor"></span>Motor</button>
+    <button class="tool" data-tool="rope" title="Rope, hangs from where you click (6)"><span class="swatch sw-rope"></span>Rope</button>
+    <button class="tool" data-tool="spring" title="Spring (7)"><span class="swatch sw-spring"></span>Spring</button>
+    <button class="tool" data-tool="balloon" title="Balloon — lifts what you weld to it (8)"><span class="swatch sw-balloon"></span>Balloon</button>
+    <button class="tool" data-tool="bomb" title="Bomb — blows up after 3 s (9)"><span class="swatch sw-bomb"></span>Bomb</button>
+    <span class="toolbar-sep"></span>
+    <button class="tool" data-tool="grab" title="Grab and drag parts (Q)"><span class="swatch sw-grab"></span>Grab</button>
+    <button class="tool" data-tool="weld" title="Weld two parts together (W)"><span class="swatch sw-weld"></span>Weld</button>
+    <button class="tool" data-tool="erase" title="Remove a part (E)"><span class="swatch sw-erase"></span>Erase</button>
+    <span class="toolbar-sep"></span>
+    <button class="tool action" id="btn-detonate" title="Detonate all bombs (B)">Detonate</button>
+    <button class="tool action" id="btn-pause" title="Pause / resume (Space)">Pause</button>
+    <button class="tool action" id="btn-clear" title="Clear everything (C)">Clear</button>
+    <span id="tool-hint">Click the sky to place a box. Drag with Grab to throw things.</span>
+  </div>
+
+  <div id="stage">
+    <canvas id="game-canvas" width="1280" height="720"></canvas>
+    <div id="banner" class="hidden"></div>
+    <div id="toast" class="hidden"></div>
+    <div id="title-card" class="hidden">
+      <h1>TUMBLEWORKS</h1>
+      <p>Build it. Break it. Fly it.</p>
+      <p class="title-sub">A physics sandbox — boxes, balls, planks, wheels, ropes, springs, balloons and bombs. Knock the stars down, bridge the gap, or tower into the sky.</p>
+    </div>
+  </div>
+
+  <footer id="helpbar">
+    <span><b>1–9</b> parts</span><span><b>Q</b> grab</span><span><b>W</b> weld</span><span><b>E</b> erase</span>
+    <span><b>R</b> rotate</span><span><b>← →</b> drive motors</span><span><b>Space</b> pause</span>
+    <span><b>G</b> gravity flip</span><span><b>M</b> mute</span><span><b>Alt</b> free place (no snap)</span>
+    <span id="help-status">Free Play — build anything.</span>
+  </footer>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

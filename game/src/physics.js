@@ -234,7 +234,11 @@ function collide(engine) {
   }
 }
 
-/** Advance the simulation by dt seconds (fixed step, substeps inside). */
+/**
+ * Advance the simulation by dt seconds (fixed step, substeps inside).
+ * Order per substep matters: integrate, relax the links, then collide —
+ * collisions last so nothing ends the step inside the ground.
+ */
 export function stepEngine(engine, dt) {
   const sub = PHYSICS.substeps;
   const h = dt / sub;

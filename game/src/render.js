@@ -422,7 +422,8 @@ export function drawGhost(ctx, ghost) {
   ctx.restore();
 }
 
-/** Full frame: background, world, ghost, effects. */
+/** Full frame: background, world, ghost, effects. The shake offset is
+ *  applied to the whole scene so impacts read as one jolt, not layers. */
 export function render(ctx, world, ghost) {
   ctx.save();
   if (world.shake > 0.5) {

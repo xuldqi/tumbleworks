@@ -282,7 +282,9 @@ export function driveMotors(world, dir) {
   }
 }
 
-/** One fixed step: physics, fuses, goals, effects. */
+/** One fixed step: physics, fuses, goals, effects. The order is the game
+ *  feel: bombs tick after the physics so a blast moves this step's debris,
+ *  and win checks run last, on the settled state. */
 export function stepWorld(world, dt) {
   world.time += dt;
   if (world.paused) return;

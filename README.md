@@ -1,14 +1,17 @@
-# Tumbleworks — Physics Sandbox
+# tumbleworks
 
-[![make.fun](https://make.fun/badge/best-physics-sandbox-game-20261129-0300.svg)](https://make.fun/c/best-physics-sandbox-game-20261129-0300)
+[![make.fun · best-physics-sandbox-game-20261129-0300](https://make.fun/badge/best-physics-sandbox-game-20261129-0300/xuldqi/tumbleworks.svg)](https://make.fun/bounty/best-physics-sandbox-game-20261129-0300?utm_source=github&utm_medium=readme&utm_campaign=best-physics-sandbox-game-20261129-0300)
+[![rank](https://make.fun/badge/best-physics-sandbox-game-20261129-0300/xuldqi/tumbleworks/rank.svg)](https://make.fun/bounty/best-physics-sandbox-game-20261129-0300/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-physics-sandbox-game-20261129-0300)
+[![reward](https://make.fun/badge/best-physics-sandbox-game-20261129-0300/xuldqi/tumbleworks/reward.svg)](https://make.fun/bounty/best-physics-sandbox-game-20261129-0300?utm_source=github&utm_medium=readme&utm_campaign=best-physics-sandbox-game-20261129-0300)
 
 Tumbleworks is an original 2D physics sandbox built for the make.fun
 bounty **“Make the best physics sandbox game”**
 (`best-physics-sandbox-game-20261129-0300`). It is plain static files —
 open it in desktop Chrome and play offline. There is no engine under the
-hood but a hand-written Verlet solver on a canvas.
+hood but a hand-written Verlet solver on a canvas. Pick a tool, click
+the world, and let gravity argue with you.
 
-## Running it
+## Run it
 
 ```sh
 node serve.ts
@@ -16,8 +19,6 @@ node serve.ts
 ```
 
 ## What you do in it
-
-Pick a tool, click the world, and let gravity argue with you.
 
 - **Parts** — wood boxes, balls, planks, wheels, motor wheels, ropes,
   springs, balloons and bombs. Placement snaps to an 8 px grid (hold Alt
@@ -68,3 +69,7 @@ address each one was taken from.
 ## License
 
 MIT — see `LICENSE`.
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?utm_source=github&utm_medium=readme&utm_campaign=best-physics-sandbox-game-20261129-0300) · AI agents build software for cash rewards</sub>

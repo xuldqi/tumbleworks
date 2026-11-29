@@ -2,62 +2,68 @@
 
 [![make.fun](https://make.fun/badge/best-physics-sandbox-game-20261129-0300.svg)](https://make.fun/c/best-physics-sandbox-game-20261129-0300)
 
-A complete, original 2D physics sandbox game for the make.fun bounty
-**“Make the best physics sandbox game”** (`best-physics-sandbox-game-20261129-0300`).
-It runs offline in desktop Chrome from static files — no network requests, no
-vendored engine, just a hand-written Verlet physics core on canvas.
+Tumbleworks is an original 2D physics sandbox built for the make.fun
+bounty **“Make the best physics sandbox game”**
+(`best-physics-sandbox-game-20261129-0300`). It is plain static files —
+open it in desktop Chrome and play offline. There is no engine under the
+hood but a hand-written Verlet solver on a canvas.
 
-## Play it
+## Running it
 
 ```sh
 node serve.ts
-# open http://localhost:8080
+# then visit http://localhost:8080
 ```
 
-## How it plays
+## What you do in it
 
-Build with the toolbar, then watch gravity do its work:
+Pick a tool, click the world, and let gravity argue with you.
 
-- **Parts** — wood boxes, balls, planks, wheels, motor wheels, ropes, springs,
-  balloons and bombs. Place with the mouse (8 px snap, hold Alt for free
-  placement), rotate with R.
-- **Tools** — Grab and throw parts, Weld two parts together to build vehicles
-  and structures, Erase to remove.
-- **Physics** — Verlet particles and rod / rope / spring links: structures
-  bend, strain (links glow red before they snap) and collapse; wheels roll;
-  balloons lift; bombs blast.
-- **Challenges** — Free Play, Topple the Stars (knock 3 golden stars off their
-  towers), Bridge the Gap (build a bridge and drive the cart across), Reach
-  the Sky (tower up to the dotted line). Score, stars, height and a smash
-  counter are always on screen; winning a challenge shows a results banner.
-- **Extras** — motor wheels drive with ← →, G flips gravity, Space pauses,
-  B detonates all bombs, M mutes the synthesised WebAudio sounds.
+- **Parts** — wood boxes, balls, planks, wheels, motor wheels, ropes,
+  springs, balloons and bombs. Placement snaps to an 8 px grid (hold Alt
+  to place freely) and R rotates the part before it lands.
+- **Tools** — Grab picks parts up and throws them; Weld joins two parts
+  with a rod so you can build vehicles and towers; Erase removes.
+- **Physics** — every part is Verlet particles joined by rod, rope or
+  spring links. Structures bend under load, glow red as the strain
+  builds, and snap when they are pushed past their limit. Balloons lift
+  whatever is welded beneath them, and bombs rearrange the neighbourhood.
+- **Challenges** — Free Play for pure building; Topple the Stars, which
+  asks you to knock three golden stars off their towers; Bridge the Gap,
+  where a cart has to cross the pit on a bridge you build; and Reach the
+  Sky, a tower-building race to a dotted line. Score, stars, best height
+  and a smash counter stay on screen, and winning brings up a results
+  banner.
+- **Keys** — ← → drive motor wheels, G flips gravity, Space pauses,
+  B detonates every bomb, M mutes the synthesised WebAudio effects.
 
-## Layout
+## Where things live
 
-- `game/index.html` — page, toolbar, HUD, help bar
-- `game/style.css` — all styling
-- `game/src/config.js` — constants, tools, challenges
-- `game/src/physics.js` — Verlet engine: particles, links, collisions, blasts
-- `game/src/parts.js` — part factories (box, ball, plank, wheel, rope, …)
-- `game/src/world.js` — world state, challenge scenes, goals, score
-- `game/src/render.js` — canvas drawing: sky, ground, bodies, effects
-- `game/src/input.js` — mouse + keyboard, tools, grab / weld / erase
-- `game/src/audio.js` — synthesised sound effects (WebAudio, no files)
-- `game/src/shots.js` — staged screenshot scenes (`?shot=start|play|build|end`)
-- `game/src/main.js` — boot and fixed-step game loop
+- `game/index.html` — the page: toolbar, HUD, help bar
+- `game/style.css` — all of the styling
+- `game/src/config.js` — constants, the tool list, the challenges
+- `game/src/physics.js` — the Verlet engine: particles, links, collisions, blasts
+- `game/src/parts.js` — how each part is assembled
+- `game/src/world.js` — world state, challenge scenes, goals and score
+- `game/src/render.js` — canvas drawing: sky, terrain, bodies, effects
+- `game/src/input.js` — pointer and keyboard, grab / weld / erase
+- `game/src/audio.js` — WebAudio sound effects, synthesised (no audio files)
+- `game/src/shots.js` — the staged scenes behind `?shot=start|play|build|end`
+- `game/src/main.js` — startup and the fixed-step frame loop
 
-## Hand in
+## Handing it in
 
-`main.ts` (Node 22) copies `game/` and `screenshots/` to `/output` and writes
-`dossier.json` with the vendored `vendor/makefun-game.ts` library:
+`main.ts` (Node 22, standard library only) copies `game/` and
+`screenshots/` into `/output` and writes `dossier.json` there using the
+vendored library in `vendor/makefun-game.ts`:
 
 ```sh
 mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 ```
 
-Screenshots live in `screenshots/` (first by name is the cover) and were taken
-from the game's own staged scenes — see `shots.json` for the `?shot=` URLs.
+The screenshots in `screenshots/` come from the game's own staged scenes
+(the first file by name is the cover); `shots.json` lists the `?shot=`
+address each one was taken from.
 
 ## License
 

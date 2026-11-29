@@ -8,6 +8,8 @@
 </head>
 <body>
 <div id="app">
+
+  <!-- Top bar: brand, the four challenge tabs, and the score readouts. -->
   <header id="topbar">
     <div id="brand"><span id="logo-mark">T</span> TUMBLEWORKS <span id="brand-sub">physics sandbox</span></div>
     <nav id="challenges" aria-label="Challenges">
@@ -25,6 +27,7 @@
     </div>
   </header>
 
+  <!-- Build toolbar: one button per tool, then the three action buttons. -->
   <div id="toolbar" aria-label="Build toolbar">
     <span class="toolbar-label">BUILD</span>
     <button class="tool active" data-tool="box" title="Wood box (1)"><span class="swatch sw-wood"></span>Box</button>
@@ -47,6 +50,7 @@
     <span id="tool-hint">Click the sky to place a box. Drag with Grab to throw things.</span>
   </div>
 
+  <!-- The stage: the canvas, plus the banner, toast and title overlays. -->
   <div id="stage">
     <canvas id="game-canvas" width="1280" height="720"></canvas>
     <div id="banner" class="hidden"></div>
@@ -58,12 +62,21 @@
     </div>
   </div>
 
+  <!-- Help bar: the shortcut cheat sheet and the live challenge status. -->
   <footer id="helpbar">
-    <span><b>1–9</b> parts</span><span><b>Q</b> grab</span><span><b>W</b> weld</span><span><b>E</b> erase</span>
-    <span><b>R</b> rotate</span><span><b>← →</b> drive motors</span><span><b>Space</b> pause</span>
-    <span><b>G</b> gravity flip</span><span><b>M</b> mute</span><span><b>Alt</b> free place (no snap)</span>
+    <span><b>1–9</b> parts</span>
+    <span><b>Q</b> grab</span>
+    <span><b>W</b> weld</span>
+    <span><b>E</b> erase</span>
+    <span><b>R</b> rotate</span>
+    <span><b>← →</b> drive motors</span>
+    <span><b>Space</b> pause</span>
+    <span><b>G</b> gravity flip</span>
+    <span><b>M</b> mute</span>
+    <span><b>Alt</b> free place (no snap)</span>
     <span id="help-status">Free Play — build anything.</span>
   </footer>
+
 </div>
 <script type="module" src="./src/main.js"></script>
 </body>

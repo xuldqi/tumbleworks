@@ -1,8 +1,9 @@
-// Tumbleworks hand-in program (Node 22, standard library only).
-// Copies game/ and screenshots/ beside this file into /output (or
-// $MAKEFUN_OUTPUT_DIR outside the grader) and writes /output/dossier.json
-// with the vendored make.fun library, exactly as the kit's starter does.
-// Run locally:  mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+// Tumbleworks submission program (Node 22, standard library only).
+// It copies the game/ folder and the screenshots/ folder sitting beside
+// it into /output — or into $MAKEFUN_OUTPUT_DIR when that is set — and
+// writes /output/dossier.json there with the vendored make.fun library,
+// following the kit starter's shape. Local run:
+//   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { closeSync, lstatSync, openSync, readdirSync, readSync } from 'node:fs';
